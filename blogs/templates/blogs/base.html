@@ -1,0 +1,46 @@
+{% load static %}
+{# load static：加载 Django 的 static 标签库，下面才能用 {% static %} 生成静态文件地址。 #}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Bachong520 的博客{% endblock %}</title>
+    {# block title：可被子模板覆盖的“标题块”；子模板不覆盖时就显示这里的默认文字。 #}
+    <link rel="stylesheet" href="{% static 'blogs/style.css' %}">
+    {# {% static 'blogs/style.css' %}：查找 blogs/static/blogs/style.css 并输出它的 URL。 #}
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'blogs:home' %}">Bachong520</a>
+        {# {% url 'blogs:home' %}：按路由名反向生成地址，这里就是 '/'；以后改 URL 规则不用改模板。 #}
+                <nav class="site-nav">
+            <a href="{% url 'blogs:home' %}">首页</a>
+            {% if user.is_authenticated %}
+            {# user：认证上下文处理器自动注入每个模板的当前用户对象；未登录时是 AnonymousUser。 #}
+            {# user.is_authenticated：是否已登录，登录为 True，未登录为 False。 #}
+                <a href="{% url 'blogs:post_new' %}">写文章</a>
+                <span class="nav-user">{{ user.username }}</span>
+                <form method="post" action="{% url 'blogs:logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="link-button">退出</button>
+                </form>
+                {# 退出必须是 POST 表单：Django 5 的 LogoutView 不接受 GET；csrf_token 用于防 CSRF。 #}
+            {% else %}
+                <a href="{% url 'blogs:login' %}?next={{ request.path|urlencode }}">登录</a>
+                {# request.path：当前页面路径；urlencode 过滤器编码可能破坏 URL 的字符（斜杠保留）。 #}
+                {# 把当前地址作为 next 带上：登录成功后回到当前页面。 #}
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="site-main">
+        {% block content %}{% endblock %}
+        {# block content：子模板把自己的主要内容填进这里。 #}
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Bachong520 · 一个正在学习中的个人博客</p>
+    </footer>
+</body>
+</html>

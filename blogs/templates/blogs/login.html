@@ -1,0 +1,21 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}登录 - Bachong520 的博客{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <h1>登录</h1>
+    <form method="post">
+        {% csrf_token %}
+        {# csrf_token：输出一个隐藏的 CSRF 令牌字段，所有 POST 表单都必须带，否则 Django 返回 403。 #}
+        {{ form.as_p }}
+        {# form：LoginView 传进模板的 AuthenticationForm 表单对象；.as_p 把它渲染成带标签和输入框的段落，并显示校验错误。 #}
+        {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+        {# next：登录成功后要返回的页面地址（由登录链接的 ?next= 传入）；放在隐藏字段里随表单一起提交。 #}
+        <button type="submit">登录</button>
+    </form>
+    <p class="hint">还没有账号？请联系博客管理员创建。</p>
+</section>
+{% endblock %}

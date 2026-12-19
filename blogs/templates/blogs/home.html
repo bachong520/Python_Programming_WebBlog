@@ -1,0 +1,38 @@
+{% extends 'blogs/base.html' %}
+{# extends：表示本模板继承 base.html，下面的 block 会覆盖父模板中同名 block；必须是第一个标签。 #}
+
+{% block title %}Bachong520 的博客{% endblock %}
+
+{% block content %}
+<section class="intro">
+    <p class="eyebrow">PERSONAL BLOG</p>
+    <h1>你好，我是 Bachong520。</h1>
+    <p>我在学习 Python 和 Web 开发，这里记录我的学习笔记与日常思考。</p>
+    {# 上面两行就是“介绍自己”：显示名 + 写什么主题。先按你的用户名写了，你可以改成自己的。 #}
+</section>
+
+<section class="post-list">
+    <h2>全部文章</h2>
+    {% for post in posts %}
+    {# for 循环：遍历视图传进来的 posts（QuerySet）；每一轮把当前文章对象赋给变量 post。 #}
+        <article class="post-card">
+            <h3>
+                <a href="{% url 'blogs:post_detail' post.id %}">{{ post.title }}</a>
+                {# {{ post.title }}：输出当前文章的标题；Django 会自动转义特殊字符，防止 XSS。 #}
+                {# post.id：当前文章的主键，传给 post_detail 路由的 <int:post_id>，生成 /post/编号/。 #}
+            </h3>
+            <p class="meta">
+                {{ post.date_added|date:"Y年m月d日" }} · {{ post.owner }}
+                {# |date:"Y年m月d日"：模板过滤器，把 datetime 按格式输出，例如 2026年12月19日；Y=四位年份，m=月份，d=日期。 #}
+                {# post.owner：文章的 User 对象，会自动显示为它的 __str__ 结果（用户名）。 #}
+            </p>
+            <p class="excerpt">{{ post.text|truncatechars:120 }}</p>
+            {# |truncatechars:120：只显示正文前 120 个字符，超出部分用省略号，作为首页摘要。 #}
+            <a class="read-more" href="{% url 'blogs:post_detail' post.id %}">阅读全文 →</a>
+        </article>
+    {% empty %}
+    {# empty：当 posts 为空（一篇文章都没有）时，显示这里的内容。 #}
+        <p class="empty">还没有文章，暂时没有可读的内容。</p>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import BlogPostForm
+from .models import BlogPost
+
+def home(request):  #首页的视图函数
+    posts=BlogPost.objects.all()    #查询BlogPost下的全部文章记录
+    return render(request,'blogs/home.html',{'posts':posts})
+
+def post_detail(request,post_id):   #文章详情页的视图函数
+    post=get_object_or_404(BlogPost,pk=post_id) #查找编号为post_id的文章记录
+    return render(request,'blogs/post_detail.html',{'post':post})
+
+@login_required #登录校验装饰器，已登录则执行函数
+def post_new(request):
+    if request.method=='POST':  #本次请求为提交博文
+        form=BlogPostForm(request.POST)
+        if form.is_valid(): #依据规则校验提交模型的字段
+            post=form.save(commit=False)
+            post.owner=request.user
+            post.save()
+            return redirect('blogs:post_detail',post_id=post.id)    #让浏览器定向到新提交的博文详情页
+    else:
+        form=BlogPostForm() #GET请求，即首次打开写文章页，生成空表单
+    return render(request,'blogs/post_form.html',{'form':form,'page_title':'写新文章'})
+
+@login_required
+def post_edit(request,post_id): #编辑已有文章
+    post=get_object_or_404(BlogPost,pk=post_id)
+    if post.owner!=request.user:    #博文所有权检查
+        raise PermissionDenied #不是当前用户的博文，拒绝编辑请求
+    if request.method=='POST':
+        form=BlogPostForm(request.POST,instance=post)   #把表单绑定到当前文章，save时会更新这一条博文而非新建
+        if form.is_valid():
+            form.save()
+            return redirect('blogs:post_detail',post_id=post.id)
+    else:
+        form=BlogPostForm(instance=post)    #GET请求，预填表单，输入框里显示原博文标题与正文
+    return render(request,'blogs/post_form.html',{
+        'form':form,
+        'post':post,
+        'page_title':"编辑文章",
+    })

@@ -1,0 +1,23 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}{{ page_title }} - Bachong520 的博客{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <h1>{{ page_title }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {# csrf_token：POST 表单必须携带的 CSRF 防护令牌，缺少会被 Django 用 403 拒绝。 #}
+        {{ form.as_p }}
+        {# form.as_p：渲染所有表单字段（标题、正文）和标签，并自动显示字段错误、“必填”等提示。 #}
+        <div class="form-actions">
+            <button type="submit">保存</button>
+            {% if post %}
+            <a class="cancel" href="{% url 'blogs:post_detail' post.id %}">取消</a>
+            {% else %}
+            <a class="cancel" href="{% url 'blogs:home' %}">取消</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+{% endblock %}
