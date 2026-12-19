@@ -3,8 +3,22 @@ from django.db import models
 from django.contrib.auth.models import User
 
 class BlogPost(models.Model):
+    BACKGROUND_CHOICES = [
+        ('paper', '素纸'),
+        ('sage', '青苔'),
+        ('mist', '雾蓝'),
+        ('peach', '柿染'),
+        ('ink', '墨夜'),
+    ]
     title=models.CharField(max_length=200)  #文章标题
     text=models.TextField() #文章正文内容
+    background = models.CharField(
+        max_length=20,
+        choices=BACKGROUND_CHOICES,
+        default='paper',
+        verbose_name='背景预设',
+        help_text='这篇文章在首页卡片和详情页使用的背景风格',
+    )
     date_added=models.DateTimeField(auto_now_add=True)  #初次添加时间
     owner=models.ForeignKey(User,on_delete=models.CASCADE)  #作者
 

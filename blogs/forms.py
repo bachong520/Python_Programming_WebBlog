@@ -5,10 +5,11 @@ class BlogPostForm(forms.ModelForm):
     #“模型表单”类，根据Meta中的模型和字段，自动生成表单，提交后校验数据、保存回模型
     class Meta: #表单的内部配置类，决定基于哪个模型、暴露哪些字段
         model=BlogPost
-        fields=['title','text'] #用户可填写并修改的字段白名单
+        fields=['title','text','background'] #用户可填写并修改的字段白名单
         labels={
             'title':'标题',
-            'text':'正文'
+            'text':'正文',
+            'background':'背景预设',
         }
         widgets={
             'title':forms.TextInput(attrs={'placeholder':'给文章起个标题','maxlength':200}),

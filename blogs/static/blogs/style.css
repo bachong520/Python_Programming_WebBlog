@@ -269,3 +269,72 @@ body.home[data-texture="diagonal"] {
     cursor: pointer;
 }
 .bg-reset:hover { color: var(--text); border-color: var(--text); }
+
+/* ===== 文章背景预设：卡片和详情页共用 ===== */
+.post-card,
+.post-detail {
+    color: var(--post-text, var(--text));
+    background-color: var(--post-bg, var(--surface));
+    border-color: var(--post-border, var(--border));
+    background-image: var(--post-pattern, none);
+    background-size: var(--post-pattern-size, auto);
+}
+.post-card .meta,
+.post-detail .meta,
+.post-card .excerpt {
+    color: var(--post-muted, var(--muted));
+}
+.post-card h3 a,
+.post-card .read-more,
+.post-detail .back a {
+    color: var(--post-link, var(--accent));
+}
+
+/* 素纸 */
+.post-theme-paper {
+    --post-bg: #fdfaf2;
+    --post-border: #e8dfce;
+    --post-text: #2e2a22;
+    --post-muted: #81786a;
+    --post-link: #3a6b57;
+    --post-pattern: radial-gradient(rgba(90, 70, 40, .05) 1px, transparent 1px);
+    --post-pattern-size: 6px 6px;
+}
+/* 青苔 */
+.post-theme-sage {
+    --post-bg: #eef3e8;
+    --post-border: #d4dfc9;
+    --post-text: #243025;
+    --post-muted: #6b7a65;
+    --post-link: #3e6b45;
+    --post-pattern: repeating-linear-gradient(0deg, transparent 0 30px, rgba(63, 107, 69, .05) 30px 31px);
+}
+/* 雾蓝 */
+.post-theme-mist {
+    --post-bg: #eaf0f5;
+    --post-border: #ccd8e3;
+    --post-text: #1f2b36;
+    --post-muted: #657788;
+    --post-link: #35648c;
+    --post-pattern: repeating-linear-gradient(135deg, rgba(60, 90, 120, .04) 0 2px, transparent 2px 10px);
+}
+/* 柿染 */
+.post-theme-peach {
+    --post-bg: #f9eadc;
+    --post-border: #ecd3bd;
+    --post-text: #33251c;
+    --post-muted: #8a6e5a;
+    --post-link: #a0522d;
+    --post-pattern: radial-gradient(rgba(160, 92, 50, .10) 1.2px, transparent 1.2px);
+    --post-pattern-size: 14px 14px;
+}
+/* 墨夜（深色） */
+.post-theme-ink {
+    --post-bg: #1f2421;
+    --post-border: #3a433d;
+    --post-text: #e9e3d6;
+    --post-muted: #b1aa9c;
+    --post-link: #e0b872;
+    --post-pattern: radial-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px);
+    --post-pattern-size: 7px 7px;
+}
