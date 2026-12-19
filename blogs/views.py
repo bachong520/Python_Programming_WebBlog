@@ -11,7 +11,21 @@ def home(request):  #首页的视图函数
 
 def post_detail(request,post_id):   #文章详情页的视图函数
     post=get_object_or_404(BlogPost,pk=post_id) #查找编号为post_id的文章记录
-    return render(request,'blogs/post_detail.html',{'post':post})
+    paragraphs = []
+    # paragraphs：保存“整理好的段落文字”的列表，稍后传给模板逐段显示。
+    for line in post.text.splitlines():
+        # post.text.splitlines()：把字符串按换行符拆成列表，每行都不带换行符；
+        # line：循环变量，当前这一行的原始文字。
+        line = line.strip()
+        # str.strip()：去掉行首/行尾的空格、Tab 等，避免复制文本时带来的缩进空格干扰排版。
+        if line:
+            # if line：空行是假值，跳过；非空行才保留。
+            paragraphs.append(line)
+            # list.append(x)：把当前段落追加到 paragraphs 列表末尾。
+    return render(request, 'blogs/post_detail.html', {
+        'post': post,
+        'paragraphs': paragraphs,
+    })
 
 @login_required #登录校验装饰器，已登录则执行函数
 def post_new(request):

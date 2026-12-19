@@ -7,8 +7,12 @@
     <p class="meta">{{ post.date_added|date:"Y年m月d日" }} · 作者：{{ post.owner }}</p>
     {# 和首页一样：日期用 date 过滤器格式化，作者显示用户名。 #}
     <h1>{{ post.title }}</h1>
-    <div class="post-body">{{ post.text|linebreaks }}</div>
-    {# |linebreaks：把正文中的换行转换成浏览器能显示的段落 <p> 和换行 <br>；它同时会转义正文里的特殊字符，直接输出是安全的。 #}
+        <div class="post-body">
+        {% for paragraph in paragraphs %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+    </div>
+    {# 视图已把 post.text 按行拆成 paragraphs 列表；这里逐行生成一个 <p>，每个段落的缩进交给 CSS。 #}
     {% if user.is_authenticated and user == post.owner %}
     {# 只有已登录且正好是本文作者时才显示编辑入口；和服务器端的 owner 校验保持一致。 #}
     <p class="post-actions"><a class="button" href="{% url 'blogs:post_edit' post.id %}">编辑这篇文章</a></p>
