@@ -66,7 +66,7 @@ Blog/
 ### 1. 获取代码
 
 ```powershell
-git clone <仓库地址>
+git clone https://github.com/bachong520/Python_Programming_WebBlog.git
 cd Blog
 ```
 

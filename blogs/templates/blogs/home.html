@@ -1,21 +1,27 @@
 {% extends 'blogs/base.html' %}
-{# extends：表示本模板继承 base.html，下面的 block 会覆盖父模板中同名 block；必须是第一个标签。 #}
+{% load static %}
+{# extends：继承 base.html；必须是第一个标签。 #}
+{# load static：本模板要用 {% static %} 加载 JS，所以模板自己也要加载 static 标签库。 #}
 
 {% block title %}Bachong520 的博客{% endblock %}
+
+{% block body_class %}home{% endblock %}
+{# body_class：覆盖 base.html 的 <body class="...">，填成 home，首页专属背景样式才会生效。 #}
 
 {% block content %}
 <section class="intro">
     <p class="eyebrow">PERSONAL BLOG</p>
     <h1>你好，我是 Bachong520。</h1>
     <p>我在学习 Python 和 Web 开发，这里记录我的学习笔记与日常思考。</p>
-    {# 上面两行就是“介绍自己”：显示名 + 写什么主题。先按你的用户名写了，你可以改成自己的。 #}
+    {# 上面两行就是“介绍自己”：显示名 + 写什么主题；可按你的真实信息修改。 #}
 </section>
 
 <section class="post-list">
     <h2>全部文章</h2>
     {% for post in posts %}
     {# for 循环：遍历视图传进来的 posts（QuerySet）；每一轮把当前文章对象赋给变量 post。 #}
-        <article class="post-card">
+        <article class="post-card post-theme-{{ post.background }}">
+            {# post-theme-{{ post.background }}：把文章选中的背景预设变成类名，例如 post-theme-paper。 #}
             <h3>
                 <a href="{% url 'blogs:post_detail' post.id %}">{{ post.title }}</a>
                 {# {{ post.title }}：输出当前文章的标题；Django 会自动转义特殊字符，防止 XSS。 #}
@@ -23,11 +29,11 @@
             </h3>
             <p class="meta">
                 {{ post.date_added|date:"Y年m月d日" }} · {{ post.owner }}
-                {# |date:"Y年m月d日"：模板过滤器，把 datetime 按格式输出，例如 2026年12月19日；Y=四位年份，m=月份，d=日期。 #}
+                {# date 过滤器：Y=四位年、m=月、d=日，例如 2026年12月19日。 #}
                 {# post.owner：文章的 User 对象，会自动显示为它的 __str__ 结果（用户名）。 #}
             </p>
             <p class="excerpt">{{ post.text|truncatechars:120 }}</p>
-            {# |truncatechars:120：只显示正文前 120 个字符，超出部分用省略号，作为首页摘要。 #}
+            {# truncatechars:120：只显示正文前 120 个字符，超出部分用省略号，作为首页摘要。 #}
             <a class="read-more" href="{% url 'blogs:post_detail' post.id %}">阅读全文 →</a>
         </article>
     {% empty %}
@@ -35,4 +41,49 @@
         <p class="empty">还没有文章，暂时没有可读的内容。</p>
     {% endfor %}
 </section>
+
+<button type="button" id="bg-toggle" class="bg-toggle" aria-controls="bg-panel" aria-expanded="false">
+    🎨 换背景
+</button>
+{# 背景设置按钮：id 供 JS 查找；aria-controls 指向受控面板；aria-expanded 表示面板是否展开。 #}
+
+<aside id="bg-panel" class="bg-panel" hidden aria-label="首页背景设置">
+    {# hidden：面板初始隐藏；点击按钮后由 JS 切换 hidden 属性。 #}
+    <div class="bg-panel__head">
+        <h2>首页背景</h2>
+        <button type="button" id="bg-close" class="bg-panel__close" aria-label="关闭">×</button>
+    </div>
+
+    <div class="bg-panel__group">
+        <p class="bg-panel__label">底色</p>
+        <div class="bg-swatches">
+            <button type="button" class="bg-swatch" data-bg="cream" aria-label="米白" aria-pressed="true"></button>
+            <button type="button" class="bg-swatch" data-bg="sage" aria-label="浅苔" aria-pressed="false"></button>
+            <button type="button" class="bg-swatch" data-bg="mist" aria-label="雾蓝" aria-pressed="false"></button>
+            <button type="button" class="bg-swatch" data-bg="peach" aria-label="杏桃" aria-pressed="false"></button>
+            <button type="button" class="bg-swatch" data-bg="lilac" aria-label="藕紫" aria-pressed="false"></button>
+            <button type="button" class="bg-swatch" data-bg="sand" aria-label="沙色" aria-pressed="false"></button>
+        </div>
+        {# data-bg：颜色代号；JS 把它写到 body 的 data-bg；aria-pressed 标记当前选中。 #}
+    </div>
+
+    <div class="bg-panel__group">
+        <p class="bg-panel__label">纹理</p>
+        <div class="bg-textures">
+            <button type="button" class="bg-texture-btn" data-texture="none" aria-pressed="true">无纹理</button>
+            <button type="button" class="bg-texture-btn" data-texture="grain" aria-pressed="false">纸纹</button>
+            <button type="button" class="bg-texture-btn" data-texture="dots" aria-pressed="false">波点</button>
+            <button type="button" class="bg-texture-btn" data-texture="grid" aria-pressed="false">方格</button>
+            <button type="button" class="bg-texture-btn" data-texture="lines" aria-pressed="false">横线</button>
+            <button type="button" class="bg-texture-btn" data-texture="diagonal" aria-pressed="false">斜纹</button>
+        </div>
+    </div>
+
+    <button type="button" id="bg-reset" class="bg-reset">恢复默认</button>
+</aside>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'blogs/js/home-bg.js' %}" defer></script>
+{# defer：等页面 HTML 解析完再执行脚本，保证脚本能找到按钮和面板元素。 #}
 {% endblock %}

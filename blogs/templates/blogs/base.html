@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{% static 'blogs/style.css' %}">
     {# {% static 'blogs/style.css' %}：查找 blogs/static/blogs/style.css 并输出它的 URL。 #}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
     <header class="site-header">
         <a class="brand" href="{% url 'blogs:home' %}">Bachong520</a>
         {# {% url 'blogs:home' %}：按路由名反向生成地址，这里就是 '/'；以后改 URL 规则不用改模板。 #}
@@ -42,5 +42,6 @@
     <footer class="site-footer">
         <p>© 2026 Bachong520 · 一个正在学习中的个人博客</p>
     </footer>
+    {% block extra_js %}{% endblock %}
 </body>
 </html>

@@ -129,3 +129,143 @@ a:hover { text-decoration: underline; }
 .form-actions { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
 .cancel { color: var(--muted); }
 .form-card .errorlist { color: #b42318; list-style: none; padding: 0; margin: 4px 0; }
+
+/* ===== 首页背景：由 body.home 上的 data-bg / data-texture 属性控制 ===== */
+body.home {
+    background-color: var(--home-bg, var(--bg));
+    background-attachment: fixed;
+}
+body.home[data-bg="cream"] { --home-bg: #f6f3ee; }
+body.home[data-bg="sage"]  { --home-bg: #e7efe6; }
+body.home[data-bg="mist"]  { --home-bg: #e7eef4; }
+body.home[data-bg="peach"] { --home-bg: #f8e9dc; }
+body.home[data-bg="lilac"] { --home-bg: #eee8f4; }
+body.home[data-bg="sand"]  { --home-bg: #efe9da; }
+
+/* 纹理用 CSS 渐变模拟，半透明图案叠在底色上 */
+body.home[data-texture="none"] { background-image: none; }
+body.home[data-texture="grain"] {
+    background-image: radial-gradient(rgba(70, 55, 35, .06) 1px, transparent 1px);
+    background-size: 7px 7px;
+}
+body.home[data-texture="dots"] {
+    background-image: radial-gradient(rgba(70, 55, 35, .12) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+}
+body.home[data-texture="grid"] {
+    background-image:
+        linear-gradient(rgba(70, 55, 35, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(70, 55, 35, .05) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+body.home[data-texture="lines"] {
+    background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgba(70, 55, 35, .06) 27px 28px);
+}
+body.home[data-texture="diagonal"] {
+    background-image: repeating-linear-gradient(135deg, rgba(70, 55, 35, .05) 0 2px, transparent 2px 12px);
+}
+
+/* 右下角“换背景”按钮 */
+.bg-toggle {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+}
+.bg-toggle:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, .16); }
+
+/* 弹出的设置面板 */
+.bg-panel {
+    position: fixed;
+    right: 22px;
+    bottom: 76px;
+    z-index: 1000;
+    width: min(320px, calc(100vw - 44px));
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+}
+.bg-panel[hidden] { display: none; }
+.bg-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+.bg-panel__head h2 { margin: 0; font-size: 1rem; }
+.bg-panel__close {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.bg-panel__group { margin-top: 12px; }
+.bg-panel__label { margin: 0 0 8px; color: var(--muted); font-size: .82rem; }
+
+.bg-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.bg-swatch {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+}
+.bg-swatch[aria-pressed="true"] {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+.bg-swatch[data-bg="cream"] { background: #f6f3ee; }
+.bg-swatch[data-bg="sage"]  { background: #e7efe6; }
+.bg-swatch[data-bg="mist"]  { background: #e7eef4; }
+.bg-swatch[data-bg="peach"] { background: #f8e9dc; }
+.bg-swatch[data-bg="lilac"] { background: #eee8f4; }
+.bg-swatch[data-bg="sand"]  { background: #efe9da; }
+
+.bg-textures { display: flex; flex-wrap: wrap; gap: 8px; }
+.bg-texture-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: .82rem;
+    cursor: pointer;
+}
+.bg-texture-btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+.bg-reset {
+    width: 100%;
+    margin-top: 14px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+}
+.bg-reset:hover { color: var(--text); border-color: var(--text); }
