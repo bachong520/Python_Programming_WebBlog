@@ -1,5 +1,5 @@
 from django import forms
-from .models import BlogPost
+from .models import BlogPost,Profile
 
 class BlogPostForm(forms.ModelForm):
     #“模型表单”类，根据Meta中的模型和字段，自动生成表单，提交后校验数据、保存回模型
@@ -19,4 +19,15 @@ class BlogPostForm(forms.ModelForm):
             #正文的文本域，默认显示12行
             'cover':forms.ClearableFileInput(attrs={'accept':'image/*'}),
             #配图传输框
+        }
+
+class AvatarForm(forms.ModelForm):
+    class Meta:
+        model=Profile
+        fields=['avatar']
+        labels={
+            'avatar':'头像'
+        }
+        widgets={
+            'avatar':forms.ClearableFileInput(attrs={'accept':'image/*'}),
         }

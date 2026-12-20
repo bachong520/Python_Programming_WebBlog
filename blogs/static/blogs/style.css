@@ -355,3 +355,42 @@ body.home[data-texture="diagonal"] {
     max-height: 520px;
     margin: 8px 0 20px;
 }
+
+/* ===== 用户头像 ===== */
+.avatar {
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+.avatar-sm { width: 28px; height: 28px; }
+.avatar-lg { width: 112px; height: 112px; }
+
+.meta .avatar { margin-right: 6px; }
+
+.nav-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.profile-avatar {
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+/* 头像表单：Django 文件控件的帮助文字单独成行，“清除”复选框与文字同行 */
+.form-card .helptext {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: .88rem;
+}
+.form-card input[type="checkbox"] + label {
+    display: inline;
+    margin: 0 0 0 4px;
+}
+.form-card input[type="file"] {
+    margin: 4px 0 2px;
+}

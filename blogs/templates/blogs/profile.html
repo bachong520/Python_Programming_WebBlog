@@ -1,0 +1,22 @@
+{% extends 'blogs/base.html' %}
+{% load blog_tags %}
+
+{% block title %}我的头像 - Bachong520 的博客{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <h1>我的头像</h1>
+    <p class="profile-avatar">
+        <img class="avatar avatar-lg" src="{% avatar_url user %}" alt="{{ user.username }} 的头像">
+    </p>
+    <p class="hint">上传一张图片作为头像，保存后会显示在导航栏和你的文章旁边。</p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit">保存头像</button>
+            <a class="cancel" href="{% url 'blogs:home' %}">返回首页</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

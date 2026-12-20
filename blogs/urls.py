@@ -11,4 +11,5 @@ urlpatterns=[   #路径匹配路由表
     path('post/<int:post_id>/edit/',views.post_edit,name='post_edit'),
     path('login/',auth_views.LoginView.as_view(template_name='blogs/login.html'),name='login'), #调用Django内置登录页
     path('logout/',auth_views.LogoutView.as_view(),name='logout'),  #调用内置退出页
+    path('profile/',views.profile,name='profile'),
 ]

@@ -2,8 +2,8 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import BlogPostForm
-from .models import BlogPost
+from .forms import BlogPostForm,AvatarForm
+from .models import BlogPost,Profile
 
 def home(request):  #首页的视图函数
     posts=BlogPost.objects.all()    #查询BlogPost下的全部文章记录
@@ -57,3 +57,16 @@ def post_edit(request,post_id): #编辑已有文章
         'post':post,
         'page_title':"编辑文章",
     })
+
+@login_required
+def profile(request):
+    user_profile,_=Profile.objects.get_or_create(user=request.user)
+    #查找该用户的Profile项，不存在则创建，并忽略“是否新建”
+    if request.method=='POST':
+        form=AvatarForm(request.POST,request.FILES,instance=user_profile)
+        if form.is_valid():
+            form.save()
+            return redirect('blogs:profile')
+    else:
+        form=AvatarForm(instance=user_profile)
+    return render(request,'blogs/profile.html',{'form':form})

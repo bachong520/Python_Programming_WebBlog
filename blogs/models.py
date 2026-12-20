@@ -36,3 +36,19 @@ class BlogPost(models.Model):
         return f"{self.title} - {self.owner}"
         #字符串化时返回“标题 - 作者”的形式
 
+class Profile(models.Model):
+    user=models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='profile',
+        verbose_name='用户',
+    )   #一对一，一个用户一个头像
+    avatar=models.ImageField(
+        upload_to='avatars/',
+        blank=True,
+        default='',
+        verbose_name='头像',
+        help_text='上传一张图片作为头像，不传则使用默认头像'
+    )
+    def __str__(self):
+        return f'{self.user.username}的头像'

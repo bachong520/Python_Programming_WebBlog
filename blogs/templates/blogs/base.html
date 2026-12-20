@@ -1,4 +1,4 @@
-{% load static %}
+{% load static blog_tags %}
 {# load static：加载 Django 的 static 标签库，下面才能用 {% static %} 生成静态文件地址。 #}
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -20,7 +20,10 @@
             {# user：认证上下文处理器自动注入每个模板的当前用户对象；未登录时是 AnonymousUser。 #}
             {# user.is_authenticated：是否已登录，登录为 True，未登录为 False。 #}
                 <a href="{% url 'blogs:post_new' %}">写文章</a>
-                <span class="nav-user">{{ user.username }}</span>
+                <a href="{% url 'blogs:profile' %}" class="nav-user" title="修改我的头像">
+                    <img class="avatar avatar-sm" src="{% avatar_url user %}" alt="{{ user.username }} 的头像">
+                    {{ user.username }}
+                </a>
                 <form method="post" action="{% url 'blogs:logout' %}" class="logout-form">
                     {% csrf_token %}
                     <button type="submit" class="link-button">退出</button>

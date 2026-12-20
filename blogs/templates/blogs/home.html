@@ -1,5 +1,5 @@
 {% extends 'blogs/base.html' %}
-{% load static %}
+{% load static blog_tags %}
 {# extends：继承 base.html；必须是第一个标签。 #}
 {# load static：本模板要用 {% static %} 加载 JS，所以模板自己也要加载 static 标签库。 #}
 
@@ -32,6 +32,7 @@
                 {# post.id：当前文章的主键，传给 post_detail 路由的 <int:post_id>，生成 /post/编号/。 #}
             </h3>
             <p class="meta">
+                <img class="avatar avatar-sm" src="{% avatar_url post.owner %}" alt="{{ post.owner }} 的头像">
                 {{ post.date_added|date:"Y年m月d日" }} · {{ post.owner }}
                 {# date 过滤器：Y=四位年、m=月、d=日，例如 2026年12月19日。 #}
                 {# post.owner：文章的 User 对象，会自动显示为它的 __str__ 结果（用户名）。 #}

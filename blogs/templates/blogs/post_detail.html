@@ -1,11 +1,14 @@
 {% extends 'blogs/base.html' %}
+{% load blog_tags %}
 
 {% block title %}{{ post.title }} - Bachong520 的博客{% endblock %}
 
 {% block content %}
 <article class="post-detail post-theme-{{post.background}}">
-    <p class="meta">{{ post.date_added|date:"Y年m月d日" }} · 作者：{{ post.owner }}</p>
-    {# 和首页一样：日期用 date 过滤器格式化，作者显示用户名。 #}
+    <p class="meta">
+        <img class="avatar avatar-sm" src="{% avatar_url post.owner %}" alt="{{ post.owner }} 的头像">
+        {{ post.date_added|date:"Y年m月d日" }} · 作者：{{ post.owner }}
+    </p>
     <h1>{{ post.title }}</h1>
     {% if post.cover %}
     <img class="post-cover post-cover-detail" src="{{ post.cover.url }}" alt="{{ post.title }} 的配图">
