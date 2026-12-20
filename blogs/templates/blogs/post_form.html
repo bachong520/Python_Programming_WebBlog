@@ -5,7 +5,7 @@
 {% block content %}
 <section class="form-card">
     <h1>{{ page_title }}</h1>
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {# csrf_token：POST 表单必须携带的 CSRF 防护令牌，缺少会被 Django 用 403 拒绝。 #}
         {{ form.as_p }}

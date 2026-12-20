@@ -117,6 +117,14 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# 用户上传文件（文章配图、头像等）的访问前缀和磁盘保存目录
+MEDIA_URL = '/media/'
+# MEDIA_URL：浏览器访问上传文件时的 URL 前缀；文件通过 http://127.0.0.1:8000/media/... 访问。
+
+MEDIA_ROOT = BASE_DIR / 'media'
+# MEDIA_ROOT：上传文件实际保存的位置；BASE_DIR 是 manage.py 所在目录，即项目根下的 media/ 文件夹。
+# 路径运算符 /：Path 对象拼接子目录，等价于 os.path.join。
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 

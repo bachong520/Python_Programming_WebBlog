@@ -338,3 +338,20 @@ body.home[data-texture="diagonal"] {
     --post-pattern: radial-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px);
     --post-pattern-size: 7px 7px;
 }
+
+/* 博文配图：首页卡片和详情页共用 */
+.post-cover {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.post-cover-card {
+    height: 220px;
+    margin: 0 0 14px;
+}
+.post-cover-detail {
+    height: auto;
+    max-height: 520px;
+    margin: 8px 0 20px;
+}

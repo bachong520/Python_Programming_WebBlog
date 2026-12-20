@@ -22,6 +22,10 @@
     {# for 循环：遍历视图传进来的 posts（QuerySet）；每一轮把当前文章对象赋给变量 post。 #}
         <article class="post-card post-theme-{{ post.background }}">
             {# post-theme-{{ post.background }}：把文章选中的背景预设变成类名，例如 post-theme-paper。 #}
+            {% if post.cover %}
+            <img class="post-cover post-cover-card" src="{{ post.cover.url }}" alt="{{ post.title }} 的配图">
+            {% endif %}
+            {# 有配图才显示；post.cover.url 由 MEDIA_URL + 数据库里保存的相对路径拼成；没有图片时 .url 会报错，所以先判断。 #}
             <h3>
                 <a href="{% url 'blogs:post_detail' post.id %}">{{ post.title }}</a>
                 {# {{ post.title }}：输出当前文章的标题；Django 会自动转义特殊字符，防止 XSS。 #}

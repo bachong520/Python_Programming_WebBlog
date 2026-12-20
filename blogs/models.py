@@ -19,6 +19,13 @@ class BlogPost(models.Model):
         verbose_name='背景预设',
         help_text='这篇文章在首页卡片和详情页使用的背景风格',
     )
+    cover = models.ImageField(
+        upload_to='covers/%Y/%m/',
+        blank=True,
+        default='',
+        verbose_name='配图',
+        help_text='可选，展示在首页卡片和文章详情页顶部',
+    )
     date_added=models.DateTimeField(auto_now_add=True)  #初次添加时间
     owner=models.ForeignKey(User,on_delete=models.CASCADE)  #作者
 

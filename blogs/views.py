@@ -30,7 +30,7 @@ def post_detail(request,post_id):   #文章详情页的视图函数
 @login_required #登录校验装饰器，已登录则执行函数
 def post_new(request):
     if request.method=='POST':  #本次请求为提交博文
-        form=BlogPostForm(request.POST)
+        form=BlogPostForm(request.POST,request.FILES)
         if form.is_valid(): #依据规则校验提交模型的字段
             post=form.save(commit=False)
             post.owner=request.user
@@ -46,7 +46,7 @@ def post_edit(request,post_id): #编辑已有文章
     if post.owner!=request.user:    #博文所有权检查
         raise PermissionDenied #不是当前用户的博文，拒绝编辑请求
     if request.method=='POST':
-        form=BlogPostForm(request.POST,instance=post)   #把表单绑定到当前文章，save时会更新这一条博文而非新建
+        form=BlogPostForm(request.POST,request.FILES,instance=post)   #把表单绑定到当前文章，save时会更新这一条博文而非新建
         if form.is_valid():
             form.save()
             return redirect('blogs:post_detail',post_id=post.id)
